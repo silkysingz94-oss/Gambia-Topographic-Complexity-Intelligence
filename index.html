@@ -34,7 +34,7 @@
 <section class="section"><h3>(d) Swath profile · selected AOI</h3><div id="profileChart" class="chart tall"></div></section>
 <section class="section"><h3>(e) Dominant wavelength</h3><div id="waveChart" class="chart"></div></section>
 <section class="section"><div class="stitle">EXPORT SELECTED-AREA RESULTS</div><div class="exportrow"><button class="secondary" id="csvBtn" disabled>Download CSV</button><button class="secondary" id="jsonBtn" disabled>Download GeoJSON</button></div><p class="note">Exports contain only the selected administrative features or valid selected-area analysis cells. The dashboard does not invent elevation or complexity values where terrain tiles are unavailable.</p></section>
-<section><div class="stitle">PRODUCED BY</div><div class="note">Ansu Singhateh<br>GIS Analyst | GIS / Cartography Unit | Gambia Bureau of Statistics<br>GBoS GEOAI • Research and educational use</div></section>
+<section><div class="stitle">PRODUCED BY</div><div class="note">Ansu Singhateh<br>GIS Analyst | GIS-Cartography Unit | Gambia Bureau of Statistics<br>GBoS GEOAI • Research and educational use</div></section>
 </div></aside>
 </main>
 <script>
@@ -44,7 +44,7 @@ const GITHUB_GEOJSON='https://raw.githubusercontent.com/silkysingz94-oss/Gambia-
 const TERRAIN_TILE='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 const $=id=>document.getElementById(id);let allFeatures=[],selectedFeatures=[],boundaryLayer=null,rasterOverlay=null,baseLayer=null,analysis=null,terrainCache=new Map(),currentMode='';
 const map=L.map('map',{zoomControl:true,preferCanvas:true}).setView([13.45,-15.45],7);
-const basemaps={street:'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',satellite:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',topo:'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',terrain:'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png'};
+const basemaps={street:'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',satellite:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',topo:'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',terrain:'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png'?key=cb1_5hhb_1_8dda287f1ba21da300e7b42c};
 function setBase(k){if(baseLayer)map.removeLayer(baseLayer);baseLayer=L.tileLayer(basemaps[k]||basemaps.street,{maxZoom:19,attribution:k==='satellite'?'Tiles © Esri':'© OpenStreetMap contributors'}).addTo(map);}
 setBase('street');$('base').addEventListener('change',e=>setBase(e.target.value));
 function status(id,msg,cls=''){const el=$(id);el.textContent=msg;el.className='status '+cls;}
